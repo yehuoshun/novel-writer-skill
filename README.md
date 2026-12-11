@@ -1,12 +1,12 @@
 # 小说写作辅助 (novel-writer-skill)
 
-一个用于 OpenClaw 的小说写作辅助技能，帮你管理长篇小说的设定、大纲和章节写作。
+一个用于 AI 编码代理的小说写作辅助技能，帮你管理长篇小说的设定、大纲和章节写作。
 
 ## 核心能力
 
 - **设定管理**：角色、物品、地点、势力、时间线、伏笔自动追踪，设定冲突检测
 - **CHANGES 变更声明协议**：每章写完自动声明变更，AI 自动更新设定，保持一致性
-- **12 门禁校验**：6 道写作质量门禁（文本健康 / AI句式 / 心理外化 / 节奏 / 对话 / 结尾）+ 引用校验 + 一致性校验 + 描写一致性 + 未知实体检测 + 蓝图出场合规 + 伏笔闭环校验
+- **12 门禁校验**：6 道写作质量门禁（文本健康 / AI句式 / 心理外化 / 节奏 / 对话 / 结尾）+ 引用校验 + 一致性校验 + 描写一致性 + 未知实体检测 + 蓝图出场合规 + 伏笔闭环校验（AI 判层结论走双模型复核，两份报告用 `scripts/compare-gate-reports.js` 比对）
 - **发布闸门**：门禁不过，正文目录一个字都不写（`scripts/publish-chapter.js`）——候选稿 → 内容指纹审批 → 原子落盘 → 账本留痕，重跑幂等；上一章的状态没回写快照就直接拒绝（`exit 4`），发布之后用 `publish-status.js` 复核账本
 - **反 AI 检测指纹**：破折号限额（叙述层≤3）、排比不过三、对话毛边、收尾去总结腔、精确数字不成簇、对仗句不≥2、章尾不宣言、顺滑编排插桩（对话轮转插停顿/动作链插迟钝/群体反应延迟/章尾意象改动作）——实战校准固化（`references/quality/anti-ai-gates.md`）
 - **下章交接包**：每章落地生成下一章的「值班交接单」，写新章前只读交接包即可开写，跨章连贯不丢线
@@ -43,8 +43,8 @@
 | `更新设定` | 手动更新设定 |
 | `补充设定` | 继续初始化时未完成的设定问答 |
 | `更新图` | 更新 Mermaid 关系图 |
-| `全书体检` | 跨章体检：爽点断档/同质、钩子疲软、情绪太平、字数、伏笔逾期 |
-| `章节热度` | 记平台热度/留存（人工标注），给全书体检做对照 |
+| `全书体检` | 跨章体检：爽点断档/同质、钩子疲软、情绪太平、字数、伏笔逾期（脚本 `book-report.js`，详解见 [writing-publish.md](references/core/commands/writing-publish.md)） |
+| `章节热度` | 记平台热度/留存（人工标注），给全书体检做对照（脚本 `chapter-heat.js`，详解同上） |
 
 ## 存储结构
 
@@ -62,7 +62,7 @@
 ```
 
 ### 语雀（可选）
-正文和设定存同一个知识库，语雀内用 TITLE 节点做分组目录（正文/ + 21 个设定组）。全部语雀操作细节（建库分组/API 速查/上传挂载/changes 归档/audit/sync）见 `references/integrations/yuque-integration.md`；纯本地模式无需语雀。
+正文和设定存同一个知识库，语雀内用 TITLE 节点做分组目录：共 22 个 TITLE 分组（21 个对应配置 key，含正文/；另加「角色设定」结构父组），状态快照是挂在「变更记录」下的 DOC（`snapshot` key 指它），不是分组。全部语雀操作细节（建库分组/API 速查/上传挂载/changes 归档/audit/sync）见 `references/integrations/yuque-integration.md`；纯本地模式无需语雀。
 
 语雀批量操作用 `node scripts/yuque-doc.js`（`--help` 看用法）：建文档+挂载、挪档、查分组、对账、同步、反向拉取、取文档。调用口径照 `code/yuque-ai-mcp`：30s 超时 + 429/5xx 指数退避重试、错误翻中文、先定分组再建文档（不留孤儿）、挂载后回读 TOC 校验（语雀 TOC 高频写会静默失败）。反向拉取（`pull`）默认只列清单，`--write` 才落盘，覆盖前把本地旧版存进 `设定/.sync-backup/<时间戳>/`；正文不参与反向同步（语雀正文是剥过 CHANGES 的上传版）。`sync`/`pull` 会在小说根写 `.yuque-sync-state.json` 记两边的正文指纹：只有本地改过的档 pull 不动并提示去 `sync`，两边都改过则跳过、`--force` 才覆盖。
 
@@ -78,15 +78,20 @@
 novel-writer-skill/
 ├── SKILL.md              # 主流程（技能入口）
 ├── README.md             # 本文件
+├── LICENSE               # MIT
+├── package.json          # 版本号与 `npm test`（零运行时依赖）
+├── .github/workflows/    # test.yml（单测 + 集成回归）/ release.yml（发版）/ notify.yml（钉钉通知）
 ├── configs/              # 配置示例与 schema
 ├── scripts/              # 校验/工具脚本（零依赖）
+│   └── lib/              # 公共库（门禁套件、章节指标、伏笔对账、文本格式、语雀 TOC）
 ├── tools/               # 发版/回归模拟脚本
 ├── test/                 # 单测（node --test）
 ├── examples/             # 工作流模板（GitHub Actions 体检等，给人抄的）
 └── references/           # 参考手册（按主题分子目录，按需加载）
     ├── README.md         # 加载优先级索引
     ├── core/             # 核心协议与模板
-    │   └── commands/     # 命令详解（新建/大纲/写作/设定/其他，SKILL 只留速查表）
+    │   ├── commands/     # 命令详解（新建/大纲/写作/设定/其他，SKILL 只留速查表）
+    │   └── features/     # 特殊功能细则（发布闸门、追踪档）
     ├── outline/          # 大纲与剧情设计
     ├── structure/        # 故事结构理论
     ├── hook/             # 钩子与期待感
@@ -102,7 +107,7 @@ novel-writer-skill/
 ## 技术细节
 
 - **CHANGES 协议**：每章末尾的固定格式变更声明，AI 自动解析
-- **12 门禁**：6 道写作质量门禁 + 引用/一致性/描写/实体/蓝图出场/伏笔闭环校验
+- **12 门禁**：6 道写作质量门禁 + 引用/一致性/描写/实体/蓝图出场/伏笔闭环校验；AI 判层结论经双模型独立复核，两份报告由 `compare-gate-reports.js` 比对（一致自动通过，分歧才升级人工，细则见 `references/core/commands/writing-gates.md`）
 - **事实快照**：集中存储当前态，历史在 changes/ 目录下增量保存
 
 ## 发布闸门
@@ -301,7 +306,7 @@ node scripts/housekeeping.js configs/天龙传说.json --write --keep-drafts 1 -
 node --test        # 或 npm test
 ```
 
-覆盖全部门禁/工具脚本的输入输出（CHANGES 解析四态、一致性/引用/伏笔/蓝图/描写、冲突检测、配置校验正负例、配置回写、文本健康、AI 味扫描、段首缩进、上传预处理、本地备份快照）+ 发布闸门（内容指纹口径、AI 声明审批、报告 integrity 自校验、幂等重发、修订保护、强制通道留痕）+ 仓库元数据自检（链接、表格、版本、命名、换行、schema 枚举 ↔ 文档词表）+ Release 通知脚本（--print 不联网）+ 收尾清理（草稿报告按章轮转、dry-run 不落盘、备份轮转、孤儿报告只点名、参数负例）+ 建档联动（按 CHANGES 补角色、地点、物品、势力档案与伏笔档案骨架、前缀命名约定、已有档案一个字节不动、推进未建档伏笔只报不建）+ 发布账本体检（伏笔档案×快照表的全书比对、正文有章节但账本没记录只提醒、状态列括号备注剥掉再比）+ 伏笔双写（档案里的 `- 状态：` 与快照伏笔表逐条比对，不一致打回；只登记没档案、有档案没登记只提醒；`apply-changes` 回写快照时把档案状态、埋设/推进/揭晓章一起同步，幂等、不新建档案）+ 批量续跑编排（从账本断点起算、缺声明先拒、缺草稿就停、一章被打回就停在该章且后面不动、`--json` 结构、`--allow-missing-ai` 账本记 aiOmitted）。CI（`.github/workflows/test.yml`）在 push / PR 时自动跑两个作业：ubuntu 跑单测 + 四个集成脚本，windows 只跑单测——集成脚本是 bash，Windows 作业专门盯路径分隔符、控制台编码、CRLF 这些只在真机暴露的问题。
+覆盖全部门禁/工具脚本的输入输出（CHANGES 解析四态、一致性/引用/伏笔/蓝图/描写、冲突检测、配置校验正负例、配置回写、文本健康、AI 味扫描、段首缩进、上传预处理、语雀文档操作（建文档挂载/挪档/对账/同步/反向拉取、429 重试、挂载回读校验、同步基线）、本地备份快照）+ 发布闸门（内容指纹口径、AI 声明审批、报告 integrity 自校验、幂等重发、修订保护、强制通道留痕）+ 仓库元数据自检（链接、表格、版本、命名、换行、schema 枚举 ↔ 文档词表）+ Release 通知脚本（--print 不联网）+ 收尾清理（草稿报告按章轮转、dry-run 不落盘、备份轮转、孤儿报告只点名、参数负例）+ 建档联动（按 CHANGES 补角色、地点、物品、势力档案与伏笔档案骨架、前缀命名约定、已有档案一个字节不动、推进未建档伏笔只报不建）+ 发布账本体检（伏笔档案×快照表的全书比对、正文有章节但账本没记录只提醒、状态列括号备注剥掉再比）+ 伏笔双写（档案里的 `- 状态：` 与快照伏笔表逐条比对，不一致打回；只登记没档案、有档案没登记只提醒；`apply-changes` 回写快照时把档案状态、埋设/推进/揭晓章一起同步，幂等、不新建档案）+ 批量续跑编排（从账本断点起算、缺声明先拒、缺草稿就停、一章被打回就停在该章且后面不动、`--json` 结构、`--allow-missing-ai` 账本记 aiOmitted）+ 跨章体检与热度（全书体检的爽点断档/同质、钩子、情绪、字数、伏笔逾期与 `--json`/`--write` 产物；热度低连片、爽点与热度对照、`--brief`/`--digest`/`--fail-on`；章节热度 set/list 与 dry-run）+ 双模型复核报告比对（一致自动通过、分歧升级人工、缺项重跑、`warn` vs `pass` 算分歧、用法错误）+ 示例模板自检（YAML 里的命令行真能跑、开关都是 book-report 认的、`pipefail` 保住）+ 发版脚本（`bump-version.sh` 三处版本同步递增与非法参数负例）。CI（`.github/workflows/test.yml`）在 push / PR 时自动跑两个作业：ubuntu 跑单测 + 四个集成脚本，windows 只跑单测——集成脚本是 bash，Windows 作业专门盯路径分隔符、控制台编码、CRLF 这些只在真机暴露的问题。
 
 集成回归（5 章全生命周期：埋设→推进→回收、新角色建档、终态回退、重复埋设）：
 
@@ -333,7 +338,7 @@ bash tools/simulate-publish.sh
 
 版本号手动控制语义（patch/minor/major 需人判断），tag / Release / 钉钉通知全自动：
 
-> **版本约定（2026-10-12 拍板）**：**每次改动都 bump**，含纯文档、微修补丁、文案修正——不留「无版本提交」。提交标题一律带 `v<新版本>`（repo-meta 测试会校验标题版本与 package.json 一致，对不上即红）。
+> **版本约定（2026-10-12 拍板）**：**每次改动都 bump**，含纯文档、微修补丁、文案修正——不留「无版本提交」。提交标题带 `v<新版本>`（repo-meta 测试会校验标题里的版本与 package.json 一致，对不上即红；标题不带版本号的提交，该测试自动跳过）。
 
 ```bash
 bash tools/bump-version.sh patch   # 一键同步 package.json + SKILL.md frontmatter + 尾部
@@ -342,12 +347,14 @@ bash tools/bump-version.sh patch   # 一键同步 package.json + SKILL.md frontm
 git add -A && git commit -m "<改动描述> v<新版本>" && git push
 ```
 
-push 后 CI（`.github/workflows/release.yml`）自动完成：
+push 后两个 workflow 都会跑（`.github/workflows/`）：
 
-1. 跑全部测试 + 集成回归（失败则不发版）
-2. 检测 `package.json` 版本是否已打 tag——未打则自动创建 GitHub Release（含 changelog + 整仓 zip 资产 `novel-writer-skill-v<版本>.zip`）
-3. Release 正文 = 自上个 tag 以来的 commit 变更记录
-4. 钉钉通知（`DINGTALK_WEBHOOK` secret，未配置不阻断）
+- `test.yml`：ubuntu 作业跑单测 + 四个集成脚本（生命周期 / 备份快照 / 50 章长篇 / 发布链路），windows 作业只跑单测。
+- `release.yml`：跑单测 + 三个集成脚本（生命周期 / 备份快照 / 50 章长篇，**不含**发布链路脚本），全绿后发版：
+
+1. 检测 `package.json` 版本是否已打 tag——未打则自动创建 GitHub Release（含 changelog + 整仓 zip 资产 `novel-writer-skill-v<版本>.zip`）
+2. Release 正文 = 自上个 tag 以来的 commit 变更记录
+3. 钉钉通知（`DINGTALK_WEBHOOK` secret，未配置不阻断；另有 `notify.yml` 在 issue / PR 事件时发通知）
 
 > 版本不变时不发版（日常改动不 bump 就只会触发 test.yml）。
 > 首次启用后，当前未打 tag 的版本会在下次 push 时自动补发。
