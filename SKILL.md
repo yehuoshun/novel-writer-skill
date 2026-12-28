@@ -1,6 +1,6 @@
 ---
 name: novel-writer
-version: 3.5.55
+version: 3.5.56
 description: 小说写作辅助技能。支持设定管理、大纲规划、章节写作、CHANGES变更声明协议、12门禁校验（引用/一致性/描写/未知实体/蓝图合规/伏笔闭环）、爽点钩子追踪、情绪曲线、去AI味、事实快照+下章交接包状态管理。当用户提到「写小说」「新建小说」「写章节」「续写」「更新设定」「补充设定」「查设定」「查冲突」「写大纲」「查大纲」「回溯」「状态」「切换小说」「更新图」时触发。
 ---
 
@@ -167,7 +167,7 @@ description: 小说写作辅助技能。支持设定管理、大纲规划、章�
 
 ## 质量检查
 
-写完一定章节后，加载 [references/quality/quality-checklist.md](references/quality/quality-checklist.md) 与 [references/quality/anti-water-checklist.md](references/quality/anti-water-checklist.md)（低质水文六查，长篇 / 短篇通用）做检查。
+写完一定章节后，加载 [references/quality/quality-checklist.md](references/quality/quality-checklist.md)、[references/quality/anti-water-checklist.md](references/quality/anti-water-checklist.md)（低质水文六查，长篇 / 短篇通用）与 [references/quality/hard-defects-checklist.md](references/quality/hard-defects-checklist.md)（投稿前文字硬伤八查，所有品类、长篇 / 短篇通用）做检查。
 
 **黄金三章专项**：写完前三章后自动跑评估（⚠️ 开篇趋势已前置：见 [references/opening/opening-design.md](references/opening/opening-design.md)「黄金一章」——钩子要提前到第一章、乃至前 500 字；「三章」是「定调 + 爽点密度」的底线窗口，「五章」是完整开篇公式见 [references/outline/outline-arrangement-2.md](references/outline/outline-arrangement-2.md)）：
 
@@ -600,6 +600,7 @@ description: 小说写作辅助技能。支持设定管理、大纲规划、章�
 |------|----------|
 | [references/quality/quality-checklist.md](references/quality/quality-checklist.md) | 质量检查+毒点排查+常见问题速查 |
 | [references/quality/anti-water-checklist.md](references/quality/anti-water-checklist.md) | 低质水文六查：书名排版/篇幅文风/对话描写/场景概述/人物因果/承接收束（长篇 / 短篇通用；写后自检与交付前必查） |
+| [references/quality/hard-defects-checklist.md](references/quality/hard-defects-checklist.md) | 投稿前文字硬伤八查：错别字/病句/指代/章首/章尾/内容干瘪/详略/节奏（所有品类、长篇 / 短篇通用；写后自检、交付前与投稿前必查） |
 | [references/quality/anti-ai-gates.md](references/quality/anti-ai-gates.md) | 6 Gate 门禁细则+质量维度+7 种 AI 模式检测+高压区 1-7（含揭晓体）+快速自检口诀（含证伪）（门禁必读） |
 | [references/quality/anti-ai-polish.md](references/quality/anti-ai-polish.md) | 去AI味：可编辑范围分级+信息账本+修补顺序+三遍法+改写范例库（门禁打回/润色/重写时读） |
 
@@ -617,4 +618,4 @@ description: 小说写作辅助技能。支持设定管理、大纲规划、章�
 | [references/integrations/yuque-integration.md](references/integrations/yuque-integration.md) | 语雀/both 模式（save_location=yuque/both）时全流程必读；**纯本地模式无需加载** |
 ---
 
-_版本：v3.5.55_
+_版本：v3.5.56_
