@@ -28,6 +28,7 @@
    - 完稿自检：按 [references/quality/anti-water-checklist.md](../../quality/anti-water-checklist.md) 过低质水文六查（格式/篇幅/对话重复/场景概述/人物因果/收束），避免「字数够但通篇概述、对话空转」
    - 文字硬伤八查：按 [references/quality/hard-defects-checklist.md](../../quality/hard-defects-checklist.md) 过一遍——错别字（词库/反向通读）、病句（>30 字拆短、补主语）、指代（关键动作写姓名）、章首（直接切入现场）、章尾（删无意义升华）、内容干瘪（过程写成场景）、详略失当（日常跳过）、节奏（受阻—尝试—再受阻—转折）；投稿 / 交付前必须反向通读
    - 文风与排版：按 [references/quality/style-layout-checklist.md](../../quality/style-layout-checklist.md) 查描写用力过猛、句式过度工整、短对话堆砌、标点滥用、段落过长/过短/乱分行/乱分章；系统面板、弹幕/口号、短信/电话等白名单场景不误伤
+   - 表达重复与信息密度：按 [references/quality/repetition-density-checklist.md](../../quality/repetition-density-checklist.md) 查本章新进展（信息新增/关系变化/冲突升级/目标接近或风险加深至少一项）、同一意思反复讲、空泛形容词堆叠、无效细节、单一叙事手法
    - 参考 [references/style/style-modules.md](../../style/style-modules.md) 确保文风一致
    - 参考 [references/hook/hook-techniques.md](../../hook/hook-techniques.md) 确保钩子到位
 9. **AI 必须在正文后输出 `---CHANGES---` 变更声明块**（见下方「CHANGES 变更声明协议」；**2026-10-12 P0 落地：CHANGES 块从正文实际改动提取、对照正文逐条核对（角色状态/移动、物品流转、地点/势力状态、伏笔推进、交接包），不凭记忆手写**——第23章实弹：手写 CHANGES 里陈长老引文与正文漂移，门禁阶段才发现）

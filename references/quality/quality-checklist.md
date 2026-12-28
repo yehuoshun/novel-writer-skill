@@ -61,6 +61,7 @@
 > 更完整的「低质水文六查」（书名与排版、篇幅与文风、对话与描写、场景与概述、人物与因果、承接与收束）见 [anti-water-checklist.md](anti-water-checklist.md)；本节水检测是其中的信号摘要。
 > 投稿 / 交付前的字句基本功与单章代入检查另见 [hard-defects-checklist.md](hard-defects-checklist.md)（投稿前文字硬伤八查：错别字、病句、指代、章首、章尾、内容干瘪、详略失当、节奏）；六查偏内容结构、八查偏文字与单章体验，两清单都要过。
 > 文风自然度与排版可读性另见 [style-layout-checklist.md](style-layout-checklist.md)（描写用力过猛、句式过度工整、短对话堆砌、标点滥用、段落过长/过短/乱分行/乱分章）；与六查、八查互补。
+> 表达重复与信息密度另见 [repetition-density-checklist.md](repetition-density-checklist.md)（每章新进展、语言具体化、细节三问筛选、叙事手法多样）；与上述清单互补。
 
 ---
 
