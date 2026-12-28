@@ -14,7 +14,7 @@
 | [genre/](genre/) | 题材框架 | 3 |
 | [character/](character/) | 角色设计 | 4 |
 | [style/](style/) | 风格与写法 | 8 |
-| [quality/](quality/) | 质量与去 AI | 5 |
+| [quality/](quality/) | 质量与去 AI | 6 |
 | [notes/](notes/) | 作者经验与心态 | 2 |
 | [integrations/](integrations/) | 语雀集成（可选） | 1 |
 
@@ -139,6 +139,7 @@
 | [quality-checklist.md](quality/quality-checklist.md) | 完本/阶段性检查时 | 质量检查清单、毒点排查、常见问题速查 |
 | [anti-water-checklist.md](quality/anti-water-checklist.md) | 写/续写章节后、交付前、卷末/完本体检 | 低质水文六查：书名排版、篇幅文风、对话描写、场景概述、人物因果、承接收束（长篇/短篇通用） |
 | [hard-defects-checklist.md](quality/hard-defects-checklist.md) | 写/续写章节后自检、交付前、投稿/上架/发布前 | 投稿前文字硬伤八查：错别字、病句、指代、章首、章尾、内容干瘪、详略、节奏（所有品类、长篇/短篇通用） |
+| [style-layout-checklist.md](quality/style-layout-checklist.md) | 写/续写章节后自检、交付前、投稿/上架/发布前 | 文风与排版自查：描写用力过猛、句式过度工整、短对话堆砌、标点滥用、段落排版混乱（所有品类、长篇/短篇通用） |
 | [anti-ai-gates.md](quality/anti-ai-gates.md) | 写/续写章节后门禁阶段 | 6 Gate 门禁细则、AI 模式检测、高压区（见 P0 详述） |
 | [anti-ai-polish.md](quality/anti-ai-polish.md) | 门禁打回/润色/重写时 | 去 AI 三遍法、补充技法、全套改写范例 |
 
