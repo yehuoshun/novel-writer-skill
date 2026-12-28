@@ -137,6 +137,7 @@
 | 文件 | 加载时机 | 内容 |
 |------|----------|------|
 | [quality-checklist.md](quality/quality-checklist.md) | 完本/阶段性检查时 | 质量检查清单、毒点排查、常见问题速查 |
+| [anti-water-checklist.md](quality/anti-water-checklist.md) | 写/续写章节后、交付前、卷末/完本体检 | 低质水文六查：书名排版、篇幅文风、对话描写、场景概述、人物因果、承接收束（长篇/短篇通用） |
 | [anti-ai-gates.md](quality/anti-ai-gates.md) | 写/续写章节后门禁阶段 | 6 Gate 门禁细则、AI 模式检测、高压区（见 P0 详述） |
 | [anti-ai-polish.md](quality/anti-ai-polish.md) | 门禁打回/润色/重写时 | 去 AI 三遍法、补充技法、全套改写范例 |
 

@@ -25,6 +25,7 @@
 
 **阶段二：写作 + 变更声明**
 8. 写正文（**动笔前先对阶段一的场景字数配额；全章写完先跑 `scan-text-health` 字数门禁，欠量按缺口场景补（对话轮次/厚段/细节），禁整篇注水**——2026-10-12 第22章实弹：初稿骨架化只 1769 字，挂脚本才发现；实时字数提醒：3500字提醒进度，4000字提醒上限，不低于2500字；排版规范：全角标点“ ”、段首缩进两全角空格、不用半角标点、**叙述层破折号≤3处且仅限对话打断（规则见 [references/quality/anti-ai-gates.md](../../quality/anti-ai-gates.md)「破折号限额」）**、**精确数字不枚举成簇（≥3处即模糊化）**、**对仗陈述句不≥2处**、**章尾不用宣言句**（规则见 [references/quality/anti-ai-gates.md](../../quality/anti-ai-gates.md)「金句密度限额/精确数字成簇/工整对仗句」），见 [references/quality/anti-ai-gates.md](../../quality/anti-ai-gates.md) Gate 5；**2026-10-12 P0 落地：写完立刻自查破折号与字数——`node scripts/scan-text-health.js <本章.md> <config>` 一条命令同时出字数（低于下限打回）与破折号计数（超 3 打回），欠量/超限当场补，别等门禁阶段**）
+   - 完稿自检：按 [references/quality/anti-water-checklist.md](../../quality/anti-water-checklist.md) 过低质水文六查（格式/篇幅/对话重复/场景概述/人物因果/收束），避免「字数够但通篇概述、对话空转」
    - 参考 [references/style/style-modules.md](../../style/style-modules.md) 确保文风一致
    - 参考 [references/hook/hook-techniques.md](../../hook/hook-techniques.md) 确保钩子到位
 9. **AI 必须在正文后输出 `---CHANGES---` 变更声明块**（见下方「CHANGES 变更声明协议」；**2026-10-12 P0 落地：CHANGES 块从正文实际改动提取、对照正文逐条核对（角色状态/移动、物品流转、地点/势力状态、伏笔推进、交接包），不凭记忆手写**——第23章实弹：手写 CHANGES 里陈长老引文与正文漂移，门禁阶段才发现）
