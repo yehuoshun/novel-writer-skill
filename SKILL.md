@@ -1,6 +1,6 @@
 ---
 name: novel-writer
-version: 3.5.61
+version: 3.5.62
 description: 小说写作辅助技能。支持设定管理、大纲规划、章节写作、CHANGES变更声明协议、12门禁校验（引用/一致性/描写/未知实体/蓝图合规/伏笔闭环）、爽点钩子追踪、情绪曲线、去AI味、事实快照+下章交接包状态管理。当用户提到「写小说」「新建小说」「写章节」「续写」「更新设定」「补充设定」「查设定」「查冲突」「写大纲」「查大纲」「回溯」「状态」「切换小说」「更新图」时触发。
 ---
 
@@ -570,7 +570,7 @@ description: 小说写作辅助技能。支持设定管理、大纲规划、章�
 |------|----------|
 | [references/opening/opening-design.md](references/opening/opening-design.md) | 开头设计：黄金一章法则+六大标准+开头模板+诊断 |
 | [references/opening/genre-opening-database.md](references/opening/genre-opening-database.md) | 8大题材开头模板+真实范例+决策树+书名起名法 |
-| [references/opening/book-name-vetting.md](references/opening/book-name-vetting.md) | 书名查重（番茄上线前必做）：查重方法+判据+改名准则+实弹记录 |
+| [references/opening/book-name-vetting.md](references/opening/book-name-vetting.md) | 书名造名与查重（番茄上线前必做）：造名六式+查重方法+判据+改名准则+实弹记录 |
 | [references/opening/description-tags.md](references/opening/description-tags.md) | 简介 Tag 生成策略（番茄小说）：阅读标签规则+四类选项列表+选 tag 决策准则+实战示例 |
 
 ### genre/ — 题材框架
@@ -629,4 +629,4 @@ description: 小说写作辅助技能。支持设定管理、大纲规划、章�
 | [references/integrations/yuque-integration.md](references/integrations/yuque-integration.md) | 语雀/both 模式（save_location=yuque/both）时全流程必读；**纯本地模式无需加载** |
 ---
 
-_版本：v3.5.61_
+_版本：v3.5.62_
