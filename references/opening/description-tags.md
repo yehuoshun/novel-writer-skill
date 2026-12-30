@@ -6,7 +6,7 @@
 
 ## 简介正文写法
 
-简介是书名的扩充版：书名给第一印象，简介给点进去的理由（原则见 [expectation-techniques.md](../../outline/expectation-techniques.md) 9.1、[style-modules-6.md](../../style/style-modules-6.md)「简介与留存」）。生成时守这几条：
+简介是书名的扩充版：书名给第一印象，简介给点进去的理由（原则见 [expectation-techniques.md](../outline/expectation-techniques.md) 9.1、[style-modules-6.md](../style/style-modules-6.md)「简介与留存」）。生成时守这几条：
 
 - **第一句就是钩子**：主角是谁、处境是什么、想要什么、阻碍是什么，一句说清。
 - **中段突出 1–2 个高光看点**：核心梗 / 金手指 / 反差 / 爽点，落到画面或处境；不堆设定、不写生造名词。
