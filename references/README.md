@@ -42,7 +42,7 @@
 | [writing-publish.md](core/commands/writing-publish.md) | 阶段四（写章节流程内） | 落地、双写对账、全书体检、CHANGES 回写、冲突检测、摘要更新 |
 | [settings.md](core/commands/settings.md) | 更新设定 / 补充设定 / 查设定 / 查冲突 | 改哪几份档案、冲突怎么判 |
 | [other.md](core/commands/other.md) | 更新图 | Mermaid 关系图类型与生成规则 |
-| [deconstruct.md](core/commands/deconstruct.md) | 拆书 | 长篇三段式：分批笔记 → 归并笔记 → 最终档案；短篇整篇一次成档（人物动力学 / 情绪曲线）；角色 / 情节结构 / 文风 + 可迁移设计蓝图 |
+| [deconstruct.md](core/commands/deconstruct.md) | 拆书 | 长篇三段式：分批笔记 → 归并笔记 → 最终档案；短篇整篇一次成档（人物动力学 / 情绪曲线）；角色 / 情节结构 / 文风 + 可迁移设计蓝图；按需出仿写指南（七块） |
 
 ## P1 — 大纲相关
 

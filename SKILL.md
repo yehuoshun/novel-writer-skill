@@ -1,6 +1,6 @@
 ---
 name: novel-writer
-version: 3.5.65
+version: 3.5.66
 description: 小说写作辅助技能。支持设定管理、大纲规划、章节写作、CHANGES变更声明协议、12门禁校验（引用/一致性/描写/未知实体/蓝图合规/伏笔闭环）、爽点钩子追踪、情绪曲线、去AI味、事实快照+下章交接包状态管理。当用户提到「写小说」「新建小说」「写章节」「续写」「更新设定」「补充设定」「查设定」「查冲突」「写大纲」「查大纲」「回溯」「状态」「切换小说」「更新图」时触发。
 ---
 
@@ -118,7 +118,7 @@ description: 小说写作辅助技能。支持设定管理、大纲规划、章�
 | 查设定 | `查设定 [名字]` | 按角色／物品／地点／伏笔查档案 | 同上 |
 | 查冲突 | `查冲突` | 角色位置、时间线等设定冲突检测 | 同上 |
 | 画关系 | `更新图 [类型]` | 重画 Mermaid 关系图 | [other.md](references/core/commands/other.md) |
-| 拆书 | `拆书 <参考书>` | 把一本参考书拆成角色 / 情节结构 / 文风档案 + 可迁移设计蓝图（长篇三段式；短篇整篇一次成档） | [deconstruct.md](references/core/commands/deconstruct.md) |
+| 拆书 | `拆书 <参考书>` | 把一本参考书拆成角色 / 情节结构 / 文风档案 + 可迁移设计蓝图（长篇三段式；短篇整篇一次成档；可按需出仿写指南） | [deconstruct.md](references/core/commands/deconstruct.md) |
 | 记改稿 | `记改稿 [章号]` | 把作者手改正文的改前/改后追加进 `设定/改稿记录.md` | [manual-revisions.md](references/core/features/manual-revisions.md) |
 | 改稿经验 | `改稿经验` | 把改稿记录归并成 `设定/改稿经验.md`（明示 / 观察 / 存疑） | 同上 |
 | 精修 | `精修 [章号]` | 按本书改稿经验精修文风层，先列准则，确认后动正文 | 同上 |
@@ -523,7 +523,7 @@ description: 小说写作辅助技能。支持设定管理、大纲规划、章�
 | [references/core/commands/writing-publish.md](references/core/commands/writing-publish.md) | 阶段四：落地（本地/语雀/双写）、双写对账、全书体检、CHANGES 回写、冲突检测与摘要更新 |
 | [references/core/commands/settings.md](references/core/commands/settings.md) | 更新设定 / 补充设定 / 查设定 / 查冲突：改哪几份档案、冲突怎么判 |
 | [references/core/commands/other.md](references/core/commands/other.md) | 更新图：Mermaid 关系图类型与生成规则 |
-| [references/core/commands/deconstruct.md](references/core/commands/deconstruct.md) | 拆书：长篇三段式（分批笔记 → 归并笔记 → 最终档案）、短篇整篇一次成档（人物动力学 / 情绪曲线）、三条线、落盘与硬边界 |
+| [references/core/commands/deconstruct.md](references/core/commands/deconstruct.md) | 拆书：长篇三段式（分批笔记 → 归并笔记 → 最终档案）、短篇整篇一次成档（人物动力学 / 情绪曲线）、按需出仿写指南（结构模板 / 爽点钩子 / 开篇 / 人设功能位 / 骨架与表层 / 分阶段步骤）、三条线、落盘与硬边界 |
 
 ### core/features/ — 追踪与发布闸门细则
 
@@ -629,4 +629,4 @@ description: 小说写作辅助技能。支持设定管理、大纲规划、章�
 | [references/integrations/yuque-integration.md](references/integrations/yuque-integration.md) | 语雀/both 模式（save_location=yuque/both）时全流程必读；**纯本地模式无需加载** |
 ---
 
-_版本：v3.5.65_
+_版本：v3.5.66_
