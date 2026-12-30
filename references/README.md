@@ -86,7 +86,7 @@
 | [opening-design.md](opening/opening-design.md) | 开头章节/查大纲前 | 黄金一章法则、六大标准、开头模板、诊断方法 |
 | [genre-opening-database.md](opening/genre-opening-database.md) | 新书开头时 | 8 大题材开头模板、真实范例、决策树、起名法 |
 | [book-name-vetting.md](opening/book-name-vetting.md) | 番茄上线前 / 新书起名、改书名时 | 书名造名与查重：造名六式+查重方法+判据+改名准则+实弹记录 |
-| [description-tags.md](opening/description-tags.md) | 写简介/上架时 | 简介 Tag 生成策略：阅读标签规则+四类选项列表+选 tag 决策准则+实战示例 |
+| [description-tags.md](opening/description-tags.md) | 写简介/上架时 | 简介正文写法（钩子句 / 高光看点 / 悬念结尾 / 三候选多角度）+ 番茄 Tag 生成策略：阅读标签规则+四类选项列表+选 tag 决策准则+实战示例 |
 
 ## P3 — 题材与结构（按需加载）
 
