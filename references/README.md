@@ -5,7 +5,7 @@
 | 子目录 | 主题 | 文件数 |
 |--------|------|--------|
 | [core/](core/) | 核心协议与模板 | 5 |
-| [core/commands/](core/commands/) | 命令详解（SKILL 只留速查表，执行前按需加载） | 7 |
+| [core/commands/](core/commands/) | 命令详解（SKILL 只留速查表，执行前按需加载） | 8 |
 | [core/features/](core/features/) | 追踪档与发布闸门细则（SKILL 只留词表与命令主干） | 3 |
 | [outline/](outline/) | 大纲与剧情设计 | 8 |
 | [structure/](structure/) | 故事结构理论 | 5 |
@@ -42,6 +42,7 @@
 | [writing-publish.md](core/commands/writing-publish.md) | 阶段四（写章节流程内） | 落地、双写对账、全书体检、CHANGES 回写、冲突检测、摘要更新 |
 | [settings.md](core/commands/settings.md) | 更新设定 / 补充设定 / 查设定 / 查冲突 | 改哪几份档案、冲突怎么判 |
 | [other.md](core/commands/other.md) | 更新图 | Mermaid 关系图类型与生成规则 |
+| [deconstruct.md](core/commands/deconstruct.md) | 拆书 | 三段式拆书：分批笔记 → 归并笔记 → 最终档案；角色 / 情节结构 / 文风 + 可迁移设计蓝图 |
 
 ## P1 — 大纲相关
 
