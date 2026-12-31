@@ -1,7 +1,7 @@
 ---
 name: novel-writer
-version: 3.5.68
-description: 小说写作辅助技能。支持设定管理、大纲规划、章节写作、CHANGES变更声明协议、12门禁校验（引用/一致性/描写/未知实体/蓝图合规/伏笔闭环）、爽点钩子追踪、情绪曲线、去AI味、事实快照+下章交接包状态管理。当用户提到「写小说」「新建小说」「写章节」「续写」「更新设定」「补充设定」「查设定」「查冲突」「写大纲」「查大纲」「回溯」「状态」「切换小说」「更新图」时触发。
+version: 3.5.69
+description: 小说写作辅助技能。支持设定管理、大纲规划、章节写作、CHANGES变更声明协议、12门禁校验（引用/一致性/描写/未知实体/蓝图合规/伏笔闭环）、爽点钩子追踪、情绪曲线、去AI味、事实快照+下章交接包状态管理、参考书拆解、改稿记录与文风精修。当用户提到「写小说」「新建小说」「写章节」「续写」「更新设定」「补充设定」「查设定」「查冲突」「写大纲」「查大纲」「回溯」「状态」「切换小说」「更新图」「拆书」「记改稿」「改稿经验」「精修」时触发。
 ---
 
 # 小说写作辅助
@@ -174,7 +174,7 @@ description: 小说写作辅助技能。支持设定管理、大纲规划、章�
 
 ## 质量检查
 
-写完一定章节后，加载 [references/quality/quality-checklist.md](references/quality/quality-checklist.md)、[references/quality/anti-water-checklist.md](references/quality/anti-water-checklist.md)（低质水文六查，长篇 / 短篇通用）、[references/quality/hard-defects-checklist.md](references/quality/hard-defects-checklist.md)（投稿前文字硬伤八查，所有品类、长篇 / 短篇通用）与 [references/quality/style-layout-checklist.md](references/quality/style-layout-checklist.md)（文风与排版自查，所有品类、长篇 / 短篇通用）、[references/quality/repetition-density-checklist.md](references/quality/repetition-density-checklist.md)（表达重复与信息密度自查，所有品类、长篇 / 短篇通用）做检查。
+每写完一章后，加载 [references/quality/quality-checklist.md](references/quality/quality-checklist.md)、[references/quality/anti-water-checklist.md](references/quality/anti-water-checklist.md)（低质水文六查，长篇 / 短篇通用）、[references/quality/hard-defects-checklist.md](references/quality/hard-defects-checklist.md)（投稿前文字硬伤八查，所有品类、长篇 / 短篇通用）、[references/quality/style-layout-checklist.md](references/quality/style-layout-checklist.md)（文风与排版自查，所有品类、长篇 / 短篇通用）与 [references/quality/repetition-density-checklist.md](references/quality/repetition-density-checklist.md)（表达重复与信息密度自查，所有品类、长篇 / 短篇通用）做检查。
 
 **黄金三章专项**：写完前三章后自动跑评估（⚠️ 开篇趋势已前置：见 [references/opening/opening-design.md](references/opening/opening-design.md)「黄金一章」——钩子要提前到第一章、乃至前 500 字；「三章」是「定调 + 爽点密度」的底线窗口，「五章」是完整开篇公式见 [references/outline/outline-arrangement-2.md](references/outline/outline-arrangement-2.md)）：
 
@@ -629,4 +629,4 @@ description: 小说写作辅助技能。支持设定管理、大纲规划、章�
 | [references/integrations/yuque-integration.md](references/integrations/yuque-integration.md) | 语雀/both 模式（save_location=yuque/both）时全流程必读；**纯本地模式无需加载** |
 ---
 
-_版本：v3.5.68_
+_版本：v3.5.69_
