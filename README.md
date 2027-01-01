@@ -72,7 +72,7 @@
 ### 语雀（可选）
 正文和设定存同一个知识库，语雀内用 TITLE 节点做分组目录：共 22 个 TITLE 分组（21 个对应配置 key，含正文/；另加「角色设定」结构父组），状态快照是挂在「变更记录」下的 DOC（`snapshot` key 指它），不是分组。全部语雀操作细节（建库分组/API 速查/上传挂载/changes 归档/audit/sync）见 `references/integrations/yuque-integration.md`；纯本地模式无需语雀。
 
-语雀批量操作用 `node scripts/yuque-doc.js`（`--help` 看用法）：建文档+挂载、挪档、查分组、对账、同步、反向拉取、取文档。调用口径照 `code/yuque-ai-mcp`：30s 超时 + 429/5xx 指数退避重试、错误翻中文、先定分组再建文档（不留孤儿）、挂载后回读 TOC 校验（语雀 TOC 高频写会静默失败）。反向拉取（`pull`）默认只列清单，`--write` 才落盘，覆盖前把本地旧版存进 `设定/.sync-backup/<时间戳>/`；正文不参与反向同步（语雀正文是剥过 CHANGES 的上传版）。`sync`/`pull` 会在小说根写 `.yuque-sync-state.json` 记两边的正文指纹：只有本地改过的档 pull 不动并提示去 `sync`，两边都改过则跳过、`--force` 才覆盖。
+语雀批量操作用 `node scripts/yuque-doc.js`（`--help` 看用法）：建文档+挂载、挪档、查分组、对账、同步、反向拉取、取文档。调用口径：30s 超时 + 429/5xx 指数退避重试、错误翻中文、先定分组再建文档（不留孤儿）、挂载后回读 TOC 校验（语雀 TOC 高频写会静默失败）。反向拉取（`pull`）默认只列清单，`--write` 才落盘，覆盖前把本地旧版存进 `设定/.sync-backup/<时间戳>/`；正文不参与反向同步（语雀正文是剥过 CHANGES 的上传版）。`sync`/`pull` 会在小说根写 `.yuque-sync-state.json` 记两边的正文指纹：只有本地改过的档 pull 不动并提示去 `sync`，两边都改过则跳过、`--force` 才覆盖。
 
 ## 配置文件
 
@@ -98,7 +98,7 @@ novel-writer-skill/
 └── references/           # 参考手册（按主题分子目录，按需加载）
     ├── README.md         # 加载优先级索引
     ├── core/             # 核心协议与模板
-    │   ├── commands/     # 命令详解（新建/大纲/写作/设定/拆书/改稿/其他，SKILL 只留速查表）
+    │   ├── commands/     # 命令详解（新建/大纲/写作/设定/拆书/其他，SKILL 只留速查表）
     │   └── features/     # 特殊功能细则（发布闸门、追踪档、改稿记录与精修）
     ├── outline/          # 大纲与剧情设计
     ├── structure/        # 故事结构理论
@@ -134,9 +134,9 @@ node scripts/publish-chapter.js configs/天龙传说.json 草稿/第010章.md --
 |--------|------|
 | 0 | 已发布；或内容没变、属重复发布（幂等 no-op） |
 | 1 | 门禁阻断：正文目录一个字不写，报告仍落盘备查 |
+| 2 | 用法错误（参数、配置字段、报告自检不通过） |
 | 3 | 目标章节已存在且内容变过，须显式 `--revise` |
 | 4 | 上一章发布后 `状态快照.md` 没回写（状态欠账），见下 |
-| 2 | 用法错误（参数、配置字段、报告自检不通过） |
 
 四条不变量：
 
@@ -362,7 +362,7 @@ push 后两个 workflow 都会跑（`.github/workflows/`）：
 
 1. 检测 `package.json` 版本是否已打 tag——未打则自动创建 GitHub Release（含 changelog + 整仓 zip 资产 `novel-writer-skill-v<版本>.zip`）
 2. Release 正文 = 自上个 tag 以来的 commit 变更记录
-3. 钉钉通知（`DINGTALK_WEBHOOK` secret，未配置不阻断；另有 `notify.yml` 在 issue / PR 事件时发通知）
+3. 钉钉通知（`DINGTALK_WEBHOOK` secret，未配置不阻断；另有 `notify.yml` 在 push main / issue / PR 事件时发通知）
 
 > 版本不变时不发版（日常改动不 bump 就只会触发 test.yml）。
 > 首次启用后，当前未打 tag 的版本会在下次 push 时自动补发。
