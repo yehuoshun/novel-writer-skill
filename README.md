@@ -29,6 +29,8 @@
 
 然后按提示回答类型、存储方式、人称、文风等设定。设定问答中途可输入「够了」停止，按已收集信息生成设定并跳过剩余问题。
 
+环境要求：把本仓库放进你的 agent 技能目录（如 OpenClaw 的 `~/.openclaw/workspace/skills/novel-writer-skill`，技能入口是 `SKILL.md`）；脚本零依赖，需要 Node 18+（测试用 `node --test`，CI 用 Node 20）。
+
 ## 命令一览
 
 | 命令 | 用途 |
